@@ -1,0 +1,82 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moonoon - Документация</title>
+    <link rel="stylesheet" href="{% static 'main/css/doc.css' %}">
+    {% for info in maininfo %}
+        {% if info.icon %}
+            <link rel="icon" href="{{info.icon.url}}">
+        {% endif %}
+    {% endfor %}
+</head>
+<body>
+    <!-- Хедер -->
+    <header id="header">
+        <nav>
+            {% for info in maininfo %}
+                {% if info.logo %}
+                    <img src="{{info.logo.url}}" alt="Логотип" class="logo">
+                {% endif %}
+
+                <ul class="nav-links">
+                        <li><a href="/">{{info.heder_a_1}}</a></li>
+                        <li><a href="#">{{info.heder_a_2}}</a></li>
+                        <li><a href="/documentation">{{info.heder_a_3}}</a></li>
+                </ul>
+            {% endfor %}
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <!-- Частицы -->
+        <div class="space">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Сайдбар и контент -->
+        <div class="container">
+            <!-- Сайдбар -->
+            <div class="sidebar" id="sidebar">
+                <h1>Категории</h1>
+                {% for category in categories %}
+                    <div class="category">
+                        <h2>{{ category.name }}</h2>
+                        <div class="commands-list">
+                            {% for command in category.commands.all %}
+                                <div class="command" data-command-id="{{ command.id }}">
+                                    <h3>{{ command.name }}</h3>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Контентная область -->
+            <div class="content">
+                <div class="search-bar">
+                    <form method="get" id="search-form">
+                        <input type="text" name="search" placeholder="Поиск команды..." value="{{ search_query }}">
+                        <button type="submit">Поиск</button>
+                    </form>
+                </div>
+                <h1>Описание команды</h1>
+                <div class="command-details" id="command-details">
+                    <p>Выберите команду, чтобы увидеть её описание и примеры.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript для обработки кликов и поиска -->
+    <script src="{% static 'main/js/doc.js' %}"></script>
+</body>
+</html>

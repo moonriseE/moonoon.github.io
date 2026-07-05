@@ -1,0 +1,109 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>moonoon - Главная</title>
+    <link rel="stylesheet" href="{% static "main/css/styles.css" %}">
+    {% for info in maininfo %}
+        {% if info.icon %}
+            <link rel="icon" href="{{info.icon.url}}">
+        {% endif %}
+    {% endfor %}
+</head>
+<body>
+    <!-- Черный экран с логотипом -->
+    <div id="intro">
+        <div class="stars-container"></div>
+        {% for info in maininfo %}
+            {% if info.text_logo %}
+                <img src="{{info.text_logo.url}}" alt="Логотип" class="logo">
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Основной контент -->
+    <header id="header">
+        <nav>
+            {% for info in maininfo %}
+                {% if info.logo %}
+                    <img src="{{info.logo.url}}" alt="Логотип" class="logo">
+                {% endif %}
+
+                <ul class="nav-links">
+                        <li><a href="#">{{info.heder_a_1}}</a></li>
+                        <li><a href="https://discord.com/invite/gnyRuhFCcG">{{info.heder_a_2}}</a></li>
+                        <li><a href="/documentation">{{info.heder_a_3}}</a></li>
+                </ul>
+            {% endfor %}
+        </nav>
+    </header>
+
+    <main>
+        <section class="content">
+            <section class="hero">
+                {% for info in maininfo %}
+                    {% if info.text_logo %}
+                        <img src="{{info.text_logo.url}}" alt="Логотип" class="hero-logo">
+                    {% endif %}
+                    <div class = 'hero-main'>
+                        <p>{{info.hero_info}}</p>
+                        <a href="{{ info.addbutton_link }}" class="appbutton"><span>{{ info.addbutton }}</span></a>
+                    </div>
+                {% endfor %}
+            </section>
+            
+            <h1>Возможности moonoon</h1>
+            <div class="info-blocks-container">
+                {% for info_block in possiblilities %}
+                    {% if info_block %}
+                        <div class="info-block">
+                            <h2>{{info_block.name}}</h2>
+                            <p>{{info_block.description}}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="add-bot-container">
+                {% for info in maininfo %}
+                    <div class="add-bot-text">
+                        <h2>{{info.add_bot_text_1}}</h2>
+                        <p>{{info.add_bot_text_2}}</p>
+                    </div>
+                    <div class="add-bot-btn">
+                        <a href="{{ info.addbutton_link }}" class="appbutton"><span>{{ info.addbutton }}</span></a>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <footer class="footer">
+                {% for info in maininfo %}
+                    <div class="footer-bottom">
+                        <div class="container">
+                            <p class="copyright">
+                                ©{{year}} <span class="span">moonoon</span>
+                            </p>
+                        </div>
+                        <div class="container">
+                            <a class="footer-link" href="{{info.footer_text}}">Телеграм</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </footer>
+            <div class="space">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </section>
+        
+    </main>
+
+
+    <script src="{% static "main/js/script.js" %}"></script>
+</body>
+</html>
